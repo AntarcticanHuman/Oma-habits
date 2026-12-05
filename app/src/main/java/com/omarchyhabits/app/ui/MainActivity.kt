@@ -97,7 +97,7 @@ fun lightPalette() = OmarchyPalette(
     accent = Color(0xFF9ECE6A),
     red = Color(0xFF903C32),
     yellow = Color(0xFF856A00),
-    blue = Color(0xFF7AA2F7),
+    blue = Color(0xFF1F5C8D),
     cyan = Color(0xFF2C6F7E),
     magenta = Color(0xFF8A4FAE),
 )
