@@ -1,0 +1,47 @@
+# Built application files
+*.apk
+*.apk.*
+
+# Dart & Flutter related (not needed but safe)
+*.dart_tool
+
+# Gradle
+.gradle/
+build/
+
+# Local configuration file (sensitive data, different per machine)
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# Keystore files
+*.jks
+*.keystore
+*.keys
+
+# Google Services (if you add Firebase later)
+google-services.json
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+
+# Code coverage
+coverage/
+
+# Firebase
+firebase.json
+.firebaserc
