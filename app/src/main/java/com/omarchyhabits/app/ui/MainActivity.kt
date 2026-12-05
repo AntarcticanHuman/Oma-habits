@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -111,7 +112,6 @@ fun OmarchyHabitsApp() {
     var selectedScreen by remember { mutableStateOf(Screen.Habits) }
     var pomodoroActive by remember { mutableStateOf(false) }
     var pomodoroSeconds by remember { mutableStateOf(25 * 60) }
-    var accessibilityEnabled by remember { mutableStateOf(false) }
     var showAccessibilityDialog by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
@@ -125,8 +125,7 @@ fun OmarchyHabitsApp() {
         val isEnabled = Settings.Secure.getInt(settings, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, 0) != 0
         val isOmarchyEnabled = Settings.Secure.getString(settings, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
             ?.contains("com.omarchyhabits.app") ?: false
-        accessibilityEnabled = isEnabled && isOmarchyEnabled
-        if (!accessibilityEnabled) {
+        if (!isEnabled || !isOmarchyEnabled) {
             showAccessibilityDialog = true
         }
     }
@@ -191,7 +190,7 @@ fun OmarchyHabitsApp() {
             },
             dismissButton = {
                 TextButton(onClick = { showAccessibilityDialog = false }) {
-                    Text("Skip")
+                    Text("Cancel")
                 }
             },
             title = {
@@ -200,11 +199,11 @@ fun OmarchyHabitsApp() {
             text = {
                 Column(modifier = Modifier.width(320.dp)) {
                     Text(
-                        text = "Omarchy Habits needs Accessibility permission to block distracting apps when your habits aren't complete. Please enable it in Settings.",
+                        text = "Omarchy Habits needs access to your Accessibility service to block distracting apps until your habits are complete.",
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Settings → Accessibility → Installed apps → Omarchy Habits → Turn ON",
+                        text = "Go to Settings → Accessibility → Installed apps → Omarchy Habits → Turn on",
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFF565F89),
                     )
