@@ -1,6 +1,5 @@
 package com.omarchyhabits.app.ui
 
-import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -117,15 +116,11 @@ fun OmarchyHabitsApp() {
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
-        checkAccessibility()
-    }
-
-    fun checkAccessibility() {
         val settings = context.contentResolver
         val isEnabled = Settings.Secure.getInt(settings, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, 0) != 0
         val isOmarchyEnabled = Settings.Secure.getString(settings, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-            ?.contains("com.omarchyhabits.app") ?: false
-        if (!isEnabled || !isOmarchyEnabled) {
+            ?.contains("com.omarchyhabits.app") != true
+        if (!isEnabled || isOmarchyEnabled) {
             showAccessibilityDialog = true
         }
     }
@@ -190,16 +185,16 @@ fun OmarchyHabitsApp() {
             },
             dismissButton = {
                 TextButton(onClick = { showAccessibilityDialog = false }) {
-                    Text("Cancel")
+                    Text("Skip")
                 }
             },
             title = {
-                Text("Accessibility Permission Required")
+                Text("Accessibility Permission")
             },
             text = {
                 Column(modifier = Modifier.width(320.dp)) {
                     Text(
-                        text = "Omarchy Habits needs access to your Accessibility service to block distracting apps until your habits are complete.",
+                        text = "Omarchy Habits needs Accessibility permission to block distracting apps until your habits are complete.",
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
