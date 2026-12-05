@@ -19,6 +19,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+        
       - name: Set up Android SDK
         run: |
           export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
@@ -27,9 +30,6 @@ jobs:
           echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" > $ANDROID_SDK_ROOT/licenses/android-sdk-license
           echo "84831b9409646a918e30573bab4c9c91346d8abd" > $ANDROID_SDK_ROOT/licenses/android-sdk-preview-license
           
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
-        
       - name: Build Debug APK
         run: ./gradlew assembleDebug
         
