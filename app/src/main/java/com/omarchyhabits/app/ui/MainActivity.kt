@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -33,37 +34,6 @@ class MainActivity : AppCompatActivity() {
                             text = "Earn your apps back",
                             style = MaterialTheme.typography.bodyMedium,
                         )
-                        Spacer(modifier = Modifier.height(24.dp))
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            repeat(7) { day ->
-                                repeat(22) { week ->
-                                    Box(
-                                        modifier = Modifier
-                                            .size(10.dp)
-                                            .background(if ((day + week) % 3 == 0) palette.accent else Color(0xFF16161E)),
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(2.dp))
-                            }
-                        }
-                        Spacer(modifier = Modifier.height(24.dp))
-                        Text(
-                            text = "No habits yet",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Text(
-                            text = "Tap 'Add Habit' to get started",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF565F89),
-                        )
-                        Spacer(modifier = Modifier.height(24.dp))
-                        Button(
-                            onClick = { },
-                        ) {
-                            Text("Add Habit")
-                        }
                     }
                 }
             }
@@ -83,7 +53,7 @@ data class OmarchyPalette(
     val yellow: Color = Color(0xFFE0AF68),
     val blue: Color = Color(0xFF7AA2F7),
     val cyan: Color = Color(0xFF449DAB),
-    val magenta: Color = Color(0xFFAD8EE6),
+    val magenta: Color = Color(0xFF8A4FAE),
 )
 
 fun darkPalette() = OmarchyPalette()
@@ -97,7 +67,7 @@ fun lightPalette() = OmarchyPalette(
     accent = Color(0xFF9ECE6A),
     red = Color(0xFF903C32),
     yellow = Color(0xFF856A00),
-    blue = Color(0xFF1F5C8D),
+    blue = Color(0xFF7AA2F7),
     cyan = Color(0xFF2C6F7E),
     magenta = Color(0xFF8A4FAE),
 )
