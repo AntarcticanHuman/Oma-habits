@@ -30,8 +30,14 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
         
+      - name: Download Gradle 8.2
+        run: |
+          mkdir -p /home/runner/.gradle/gradle-8.2-bin
+          curl -L -o /home/runner/.gradle/gradle-8.2-bin/gradle-8.2-bin.zip https://services.gradle.org/distributions/gradle-8.2-bin.zip
+          unzip -o /home/runner/.gradle/gradle-8.2-bin/gradle-8.2-bin.zip -d /home/runner/.gradle/gradle-8.2-bin/
+          
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: /home/runner/.gradle/gradle-8.2-bin/gradle-8.2/bin/gradle assembleDebug
         
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
