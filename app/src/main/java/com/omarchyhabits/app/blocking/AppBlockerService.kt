@@ -50,5 +50,14 @@ class AppBlockerService : AccessibilityService() {
                 AccessibilityServiceInfo.FEEDBACK_GENERIC
             ).any { it.id == "${context.packageName}/.blocking.AppBlockerService" }
         }
+
+        /** Open the Android Accessibility settings page so the user can enable the service. */
+        fun openSettings(context: Context) {
+            val intent = android.content.Intent(
+                android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS
+            )
+            intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        }
     }
 }
