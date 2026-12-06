@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:background="#1A1B26"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="4dp">
 
     <TextView
         android:id="@+id/widget_title"
@@ -12,10 +12,10 @@
         android:layout_height="wrap_content"
         android:text="Omarchy Habits"
         android:textColor="#9ECE6A"
-        android:textSize="16sp"
+        android:textSize="14sp"
         android:textStyle="bold"
         android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="8dp"/>
+        android:layout_marginBottom="4dp"/>
 
     <GridView
         android:id="@+id/widget_heatmap"
@@ -23,8 +23,8 @@
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:numColumns="22"
-        android:verticalSpacing="2dp"
-        android:horizontalSpacing="2dp"
+        android:verticalSpacing="1dp"
+        android:horizontalSpacing="1dp"
         android:stretchMode="columnWidth"
         android:gravity="center"/>
 
