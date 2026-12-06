@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.omarchyhabits.app.habits.InMemoryHabitRepository
 
 // Omarchy dark UI theme palette.
 // Canvas:   #1A1B26
@@ -28,11 +29,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Text(
-                        text = "Omarchy Habits",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
+                    HabitsScreen(repository = InMemoryHabitRepository())
                 }
             }
         }
