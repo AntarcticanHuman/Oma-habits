@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Omarchy Habits</string>
+    <string name="app_blocker_service_description">Blocks access to apps you select for habit focus.</string>
 </resources>
