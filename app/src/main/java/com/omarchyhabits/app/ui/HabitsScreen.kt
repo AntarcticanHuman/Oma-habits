@@ -50,6 +50,7 @@ fun HabitsScreen(
     repository: HabitRepository = InMemoryHabitRepository(),
     onSettingsClick: () -> Unit = {},
     onBlockingClick: () -> Unit = {},
+    onPomodoroClick: () -> Unit = {},
 ) {
     val habitsState = remember { mutableStateOf(listOf<Habit>()) }
     val completionsState = remember { mutableStateOf(mutableMapOf<String, HabitCompletion?>() ) }
@@ -107,6 +108,11 @@ fun HabitsScreen(
                         onClick = onBlockingClick,
                     ) {
                         Text(text = "Blocking")
+                    }
+                    androidx.compose.material3.TextButton(
+                        onClick = onPomodoroClick,
+                    ) {
+                        Text(text = "Pomodoro")
                     }
                 },
             )

@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import com.omarchyhabits.app.blocking.AppBlockingScreen
 import com.omarchyhabits.app.blocking.BlockedAppsRepository
 import com.omarchyhabits.app.habits.InMemoryHabitRepository
+import com.omarchyhabits.app.pomodoro.PomodoroTimerScreen
 import com.omarchyhabits.app.settings.SettingsRepository
 import com.omarchyhabits.app.settings.SettingsScreen
 
@@ -64,11 +65,17 @@ fun MainScreen(context: Context) {
                 onBack = { currentScreen.value = "habits" },
             )
         }
+        "pomodoro" -> {
+            PomodoroTimerScreen(
+                onBack = { currentScreen.value = "habits" },
+            )
+        }
         else -> {
             HabitsScreen(
                 repository = InMemoryHabitRepository(),
                 onSettingsClick = { currentScreen.value = "settings" },
                 onBlockingClick = { currentScreen.value = "blocking" },
+                onPomodoroClick = { currentScreen.value = "pomodoro" },
             )
         }
     }
