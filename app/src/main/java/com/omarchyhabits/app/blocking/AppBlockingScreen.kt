@@ -21,6 +21,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,9 +45,14 @@ fun AppBlockingScreen(
 ) {
     val packageManager: PackageManager = context.packageManager
     val apps by remember { mutableStateOf(loadLaunchableApps(packageManager)) }
-    val serviceEnabled = AppBlockerService.isEnabled(context)
+    val serviceEnabled = remember { mutableStateOf(AppBlockerService.isEnabled(context)) }
 
-    var showEnableDialog by remember { mutableStateOf(!serviceEnabled) }
+    // Re-check accessibility service state when screen appears or resumes
+    LaunchedEffect(Unit) {
+        serviceEnabled.value = AppBlockerService.isEnabled(context)
+    }
+
+    val showEnableDialog = !serviceEnabled.value
 
     Scaffold(
         topBar = {
@@ -61,7 +67,7 @@ fun AppBlockingScreen(
                 .fillMaxSize()
                 .padding(paddingValues),
         ) {
-            if (!serviceEnabled) {
+            if (showEnableDialog) {
                 androidx.compose.material3.Card(
                     modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                 ) {
@@ -144,7 +150,7 @@ fun AppBlockingScreen(
                                 checkedColor = MaterialTheme.colorScheme.primary,
                                 uncheckedColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                             ),
-                            enabled = serviceEnabled,
+                            enabled = serviceEnabled.value,
                         )
                     }
                 }
