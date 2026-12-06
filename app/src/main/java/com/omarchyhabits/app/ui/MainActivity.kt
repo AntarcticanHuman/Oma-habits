@@ -13,6 +13,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.omarchyhabits.app.blocking.AppBlockingScreen
+import com.omarchyhabits.app.blocking.BlockedAppsRepository
 import com.omarchyhabits.app.habits.InMemoryHabitRepository
 import com.omarchyhabits.app.settings.SettingsRepository
 import com.omarchyhabits.app.settings.SettingsScreen
@@ -44,18 +46,31 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen(context: Context) {
     val settingsRepository = remember { SettingsRepository.get(context) }
-    val showSettings = remember { mutableStateOf(false) }
+    val blockedAppsRepository = remember { BlockedAppsRepository.get(context) }
 
-    if (showSettings.value) {
-        SettingsScreen(
-            repository = settingsRepository,
-            onBack = { showSettings.value = false },
-        )
-    } else {
-        HabitsScreen(
-            repository = InMemoryHabitRepository(),
-            onSettingsClick = { showSettings.value = true },
-        )
+    val currentScreen = remember { mutableStateOf("habits") }
+
+    when (currentScreen.value) {
+        "settings" -> {
+            SettingsScreen(
+                repository = settingsRepository,
+                onBack = { currentScreen.value = "habits" },
+            )
+        }
+        "blocking" -> {
+            AppBlockingScreen(
+                context = context,
+                repository = blockedAppsRepository,
+                onBack = { currentScreen.value = "habits" },
+            )
+        }
+        else -> {
+            HabitsScreen(
+                repository = InMemoryHabitRepository(),
+                onSettingsClick = { currentScreen.value = "settings" },
+                onBlockingClick = { currentScreen.value = "blocking" },
+            )
+        }
     }
 }
 

@@ -49,6 +49,7 @@ import java.time.LocalDate
 fun HabitsScreen(
     repository: HabitRepository = InMemoryHabitRepository(),
     onSettingsClick: () -> Unit = {},
+    onBlockingClick: () -> Unit = {},
 ) {
     val habitsState = remember { mutableStateOf(listOf<Habit>()) }
     val completionsState = remember { mutableStateOf(mutableMapOf<String, HabitCompletion?>() ) }
@@ -101,6 +102,11 @@ fun HabitsScreen(
                         onClick = onSettingsClick,
                     ) {
                         Text(text = "Settings")
+                    }
+                    androidx.compose.material3.TextButton(
+                        onClick = onBlockingClick,
+                    ) {
+                        Text(text = "Blocking")
                     }
                 },
             )
