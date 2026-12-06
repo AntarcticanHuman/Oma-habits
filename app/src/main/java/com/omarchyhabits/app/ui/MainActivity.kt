@@ -1,18 +1,21 @@
 package com.omarchyhabits.app.ui
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import com.omarchyhabits.app.habits.InMemoryHabitRepository
+import com.omarchyhabits.app.settings.SettingsRepository
+import com.omarchyhabits.app.settings.SettingsScreen
 
 // Omarchy dark UI theme palette.
 // Canvas:   #1A1B26
@@ -29,10 +32,30 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    HabitsScreen(repository = InMemoryHabitRepository())
+                    MainScreen(
+                        context = this@MainActivity,
+                    )
                 }
             }
         }
+    }
+}
+
+@Composable
+fun MainScreen(context: Context) {
+    val settingsRepository = remember { SettingsRepository.get(context) }
+    val showSettings = remember { mutableStateOf(false) }
+
+    if (showSettings.value) {
+        SettingsScreen(
+            repository = settingsRepository,
+            onBack = { showSettings.value = false },
+        )
+    } else {
+        HabitsScreen(
+            repository = InMemoryHabitRepository(),
+            onSettingsClick = { showSettings.value = true },
+        )
     }
 }
 

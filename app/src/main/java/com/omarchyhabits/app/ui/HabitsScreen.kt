@@ -46,7 +46,10 @@ import java.time.LocalDate
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HabitsScreen(repository: HabitRepository = InMemoryHabitRepository()) {
+fun HabitsScreen(
+    repository: HabitRepository = InMemoryHabitRepository(),
+    onSettingsClick: () -> Unit = {},
+) {
     val habitsState = remember { mutableStateOf(listOf<Habit>()) }
     val completionsState = remember { mutableStateOf(mutableMapOf<String, HabitCompletion?>() ) }
     val today = LocalDate.now()
@@ -93,6 +96,13 @@ fun HabitsScreen(repository: HabitRepository = InMemoryHabitRepository()) {
         topBar = {
             TopAppBar(
                 title = { Text(text = "Omarchy Habits") },
+                actions = {
+                    androidx.compose.material3.TextButton(
+                        onClick = onSettingsClick,
+                    ) {
+                        Text(text = "Settings")
+                    }
+                },
             )
         },
         floatingActionButton = {
