@@ -39,6 +39,24 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
+        <!-- Home screen widget provider -->
+        <receiver
+            android:name=".widget.HeatmapWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <!-- Widget remote views service -->
+        <service
+            android:name=".widget.HeatmapWidgetService"
+            android:permission="android.permission.BIND_REMOTEVIEWS"
+            android:exported="false" />
+
     </application>
 
 </manifest>
